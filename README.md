@@ -1,4 +1,4 @@
-# AuraGen — Self-Healing Generative UI via Cognitive Load
+# AuraGen - Self-Healing Generative UI via Cognitive Load
 
 > *"An interface that adapts to the user, not the other way around."*
 
@@ -34,7 +34,7 @@ Traditional applications rely on static interfaces. When users struggle with mul
 
 AuraGen addresses this limitation by detecting potential cognitive friction through client-side interaction telemetry and using Generative AI to synthesize simpler, context-aware user interfaces on demand. When a user encounters difficulty while completing a complex financial application form, AuraGen analyzes observable interaction signals, computes a **Cognitive Load Score**, and triggers an AI-powered UI adaptation pipeline—transforming the complex form into a guided, conversational, step-by-step wizard without requiring a full-page refresh.
 
-> **Repository Status Note:** This repository is currently in the **initial project setup and frontend scaffolding stage**. The sections below clearly distinguish between what is currently present in the repository and what is planned across the four-week development roadmap.
+> **Repository Status Note:** On the `Infra` branch, AuraGen is implemented as a full-stack TypeScript monorepo (`apps/web`, `apps/server`, `packages/shared`) with working financial dashboard/application flows, WebSocket interaction telemetry, Babel AST validation, a configurable LangChain agent (`mock`, `openai`, `ollama`, `huggingface`), and automated Vitest test suites.
 
 ---
 
@@ -76,15 +76,15 @@ The table below summarizes the planned capabilities of AuraGen alongside their c
 
 | Feature | Description | Status |
 | --- | --- | --- |
-| **Next.js Frontend Scaffold** | Base Next.js + React + TypeScript + Tailwind CSS v4 project initialized in `apps/web` (currently on the `master` branch) | Scaffolded |
-| **Financial Dashboard** | Minimal financial overview displaying Total Balance, Monthly Income, Monthly Expenses, Savings Overview, and Recent Transactions | Planned |
-| **Financial Application Form** | Multi-section form covering Personal Information, Employment Details, Income Details, Expense Details, and Financial Summary | Planned |
-| **Cognitive Friction Detection** | Telemetry hook monitoring mouse velocity, hesitation duration, repeated clicks, rage-click patterns, form validation errors, and time spent on fields | Planned |
-| **AI-Powered UI Generation** | LangChain-based agent that inspects interaction and form context to generate simplified UI definitions | Planned |
-| **AST-Based Security Validation** | Babel AST parsing and static validation pipeline verifying generated UI output before it reaches the client | Planned |
-| **Dynamic UI Rendering** | React renderer that mounts approved adaptive components in place without a full-page refresh | Planned |
-| **Conversational Wizard** | Simplified, question-by-question interface helping users complete complex form sections while preserving entered values | Planned |
-| **Real-Time Communication** | WebSocket channel streaming telemetry events and adaptive UI updates between frontend and backend | Planned |
+| **Next.js Financial SaaS Shell** | Minimal dashboard shell (`apps/web`) with Sidebar, TopNav, Overview, Transactions, Monitor, Adaptive Wizard, Demo, and Settings routes | Implemented |
+| **Financial Dashboard** | Minimal financial overview displaying Total Balance, Monthly Income, Monthly Expenses, Savings Overview, and Recent Transactions (labeled sample data) | Implemented |
+| **Financial Application Form** | 5-section form covering Personal Information, Employment Details, Income Details, Expense Details, and Financial Summary with Zod validation | Implemented |
+| **Cognitive Friction Detection** | `useTelemetry` React hook + backend `CognitiveFrictionEngine` tracking velocity, hesitation, rage clicks, validation errors, field dwell, and section switches | Implemented |
+| **AI-Powered UI Generation** | LangChain-based agent (`MockLLMProvider`, `OpenAICompatibleProvider`, `OllamaProvider`, `HuggingFaceRouterProvider`) with TTL caching and verified fallback | Implemented |
+| **AST-Based Security Validation** | Babel AST parser/traverser (`@babel/parser`, `@babel/traverse`, `@babel/generator`) enforcing the Approved Component Registry and blocking unsafe patterns | Implemented |
+| **Dynamic UI Rendering** | React allowlist renderer (`AdaptiveWizardRenderer`) with `next/dynamic`, `Suspense`, error boundary, and Framer Motion transitions | Implemented |
+| **Conversational Wizard** | Step-by-step adaptive wizard preserving all entered values bidirectionally with "Return to Normal Form" support | Implemented |
+| **Real-Time Communication** | Persistent WebSocket channel (`ws` + `useAdaptiveSocket`) with reconnect backoff and Zod schema validation | Implemented |
 
 ### Feature Details
 
@@ -292,49 +292,39 @@ AuraGen/
 - **Git**
 - **Configured LLM Provider** (e.g., an OpenAI/GPT-4o-compatible API key or local Ollama instance — required once live AI generation is connected)
 
-### 1. Clone the Repository
+### 1. Clone and Install (npm Workspaces)
 
 ```bash
 git clone <YOUR_GITHUB_REPOSITORY_URL>
 cd Aura_Gen
+git checkout Infra
+npm.cmd install
 ```
 
-> **Branch Note:** The initial Next.js frontend scaffold (`apps/web`) currently resides on the `master` branch. If `apps/web` is not yet merged into `main`, switch to `master` (or your active development branch) before running the frontend commands below:
->
-> ```bash
-> git checkout master
-> ```
+### 2. Configure Environment Variables
 
-### 2. Install Frontend Dependencies (`apps/web`)
+Copy `.env.example` to `.env` (at the repository root or `apps/server/.env`). By default, `LLM_PROVIDER=mock` runs deterministically without external API keys.
 
-Currently, `apps/web` is an independent npm package (there is no root-level `package.json` or npm workspace configuration yet):
+### 3. Run Frontend & Backend
+
+From the repository root (`Aura_Gen/`):
 
 ```bash
-cd apps/web
-npm install
+# Build shared contracts and start both server (:5000) and web (:3000)
+npm.cmd run dev
+
+# Or run individually:
+npm.cmd run dev:server
+npm.cmd run dev:web
+
+# Verification commands:
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd run test
+npm.cmd run build
 ```
 
-### 3. Run the Frontend
-
-From inside `apps/web`, use the scripts defined in `apps/web/package.json`:
-
-```bash
-# Start the Next.js development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Start the production server (after building)
-npm run start
-
-# Run ESLint
-npm run lint
-```
-
-### 4. Backend Setup (`apps/server`) — *Planned*
-
-The `apps/server` directory and its `package.json` have **not yet been initialized** in the repository. Once the Express + WebSocket backend is added, backend setup will follow an independent package workflow (`cd apps/server && npm install`) or a root npm workspace configuration if adopted.
+> **Windows PowerShell Note:** If `npm.ps1` is blocked by execution policy, invoke `npm.cmd` (as shown above) or run from Command Prompt (`cmd.exe`).
 
 ---
 
@@ -436,12 +426,16 @@ Generating UI structures dynamically with AI introduces significant security ris
 
 ### Current Test Status
 
-Automated test suites are **not yet implemented** in the repository. Currently, only static linting is configured in `apps/web/package.json`:
+Automated typechecks, ESLint checks, Vitest unit/integration/security suites, and production builds are configured across all three workspaces (`packages/shared`, `apps/server`, `web`):
 
 ```bash
-cd apps/web
-npm run lint
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd run test
+npm.cmd run build
 ```
+
+Detailed documentation is available in [`docs/`](docs/setup-guide.md), including [System Architecture](docs/system-architecture.md), [API Documentation](docs/api-documentation.md), [WebSocket Events](docs/websocket-events.md), [Security Design](docs/security-design.md), and [Testing Report](docs/testing-report.md).
 
 ### Planned Testing Strategy
 
@@ -456,15 +450,6 @@ As modules are built, testing will cover the following layers:
 - **Adaptive UI Rendering Testing:** Confirming approved UI definitions render accurately and preserve pre-filled form state during transitions.
 - **End-to-End Workflow Testing:** Simulating a complete user journey from initial friction detection through conversational wizard completion.
 
----
-
-## 14. Screenshots & Demo Video
-
-### Screenshots
-> *Placeholder — Screenshots of the Financial Dashboard, Complex Application Form, Telemetry Overlay, and Adaptive Conversational Wizard will be added once UI modules are implemented.*
-
-### Demo Video
-> *Placeholder — A walkthrough demo video link will be added following the mid-project and final project demonstrations.*
 
 ---
 
@@ -477,15 +462,6 @@ As modules are built, testing will cover the following layers:
 - Support for additional domain workflows beyond financial applications (e.g., healthcare intake, insurance claims, enterprise onboarding).
 
 ---
-
-## 16. Team Information & Contributors
-
-| Role | Name |
-| --- | --- |
-| **Project Lead** | Kavinila Loganathan |
-| **Team Member** | [Member 2 Name] |
-| **Team Member** | [Member 3 Name] |
-| **Team Member** | [Member 4 Name] |
 
 - **Project Organization:** Infotact Solutions
 - **Internship Domain:** Generative AI
