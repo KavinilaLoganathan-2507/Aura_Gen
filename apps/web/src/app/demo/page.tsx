@@ -101,10 +101,10 @@ export default function DemoPage() {
   return (
     <div className="space-y-6">
       {/* Reviewer Control Deck */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4">
+      <div className="ag-card p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">
+            <h2 className="text-sm font-semibold text-[#0b1526]">
               Reviewer Demo &amp; Cognitive Friction Testing Console
             </h2>
             <p className="text-xs text-slate-500">
@@ -112,10 +112,10 @@ export default function DemoPage() {
             </p>
           </div>
           <div className="flex items-center gap-2 text-xs">
-            <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium text-slate-700">
-              Score: <strong>{cognitiveMetrics.score}/100</strong> ({cognitiveMetrics.level})
+            <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium text-slate-700 tabular-nums">
+              Score: <strong className="text-[#0b1526]">{cognitiveMetrics.score}/100</strong> ({cognitiveMetrics.level})
             </span>
-            <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 font-medium text-blue-700">
+            <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 font-medium text-blue-800">
               Mode: {adaptiveMode ? "Adaptive Wizard" : "Normal Form"}
             </span>
           </div>
@@ -125,16 +125,16 @@ export default function DemoPage() {
           <button
             type="button"
             onClick={prefillSampleData}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 hover:text-[#0b1526] transition-colors"
           >
-            <UserCheck className="h-3.5 w-3.5 text-emerald-600" />
+            <UserCheck className="h-3.5 w-3.5 text-teal-700" />
             1. Prefill Sample Data
           </button>
 
           <button
             type="button"
             onClick={simulateHesitation}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0b1526] transition-colors"
           >
             <Clock className="h-3.5 w-3.5 text-amber-600" />
             2. Simulate Hesitation
@@ -143,25 +143,25 @@ export default function DemoPage() {
           <button
             type="button"
             onClick={simulateRepeatedClicks}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0b1526] transition-colors"
           >
-            <MousePointerClick className="h-3.5 w-3.5 text-rose-600" />
+            <MousePointerClick className="h-3.5 w-3.5 text-rose-700" />
             3. Simulate Rage Clicks
           </button>
 
           <button
             type="button"
             onClick={triggerValidationErrors}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0b1526] transition-colors"
           >
-            <AlertCircle className="h-3.5 w-3.5 text-rose-600" />
+            <AlertCircle className="h-3.5 w-3.5 text-rose-700" />
             4. Trigger Validation Error
           </button>
 
           <button
             type="button"
             onClick={() => void simulateFriction("high", activeSection)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800 hover:bg-rose-100"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800 hover:bg-rose-100 transition-colors tabular-nums"
           >
             5. Set High Score (84)
           </button>
@@ -174,7 +174,7 @@ export default function DemoPage() {
                 reason: "simulation",
               })
             }
-            className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-xs font-medium text-white hover:bg-blue-700"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-blue-800 px-3 py-2 text-xs font-medium text-white hover:bg-blue-900 shadow-xs transition-colors"
           >
             <Sparkles className="h-3.5 w-3.5" />
             6. Trigger Adaptive Wizard
@@ -189,7 +189,7 @@ export default function DemoPage() {
                 simulateFailure: true,
               })
             }
-            className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800 hover:bg-amber-100"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800 hover:bg-amber-100 transition-colors"
           >
             <ShieldAlert className="h-3.5 w-3.5" />
             Test AI Failure Fallback
@@ -199,7 +199,7 @@ export default function DemoPage() {
             <button
               type="button"
               onClick={() => setAdaptiveMode(false)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-[#0b1526] hover:bg-slate-50 transition-colors"
             >
               Switch Back to Normal Form
             </button>
@@ -207,7 +207,7 @@ export default function DemoPage() {
             <button
               type="button"
               onClick={() => void resetAdaptiveUI()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-[#0b1526] transition-colors"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset Score
@@ -216,22 +216,22 @@ export default function DemoPage() {
         </div>
 
         {/* Live Data Preservation Proof Strip */}
-        <div className="rounded-lg border border-slate-100 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600 flex flex-wrap gap-x-6 gap-y-1">
+        <div className="rounded-lg border border-slate-200/80 bg-slate-50/80 px-3.5 py-2.5 text-xs text-slate-600 flex flex-wrap gap-x-6 gap-y-1">
           <span>
             Preserved Applicant:{" "}
-            <strong className="text-slate-900">
+            <strong className="text-[#0b1526]">
               {formData.personal.fullName || "(empty)"}
             </strong>
           </span>
           <span>
             Preserved Monthly Salary:{" "}
-            <strong className="text-slate-900">
+            <strong className="text-[#0b1526] tabular-nums">
               {formData.income.monthlySalary ? `₹${formData.income.monthlySalary}` : "(empty)"}
             </strong>
           </span>
           <span>
             Preserved Monthly Rent:{" "}
-            <strong className="text-slate-900">
+            <strong className="text-[#0b1526] tabular-nums">
               {formData.expenses.monthlyRent ? `₹${formData.expenses.monthlyRent}` : "(empty)"}
             </strong>
           </span>

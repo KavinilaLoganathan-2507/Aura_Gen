@@ -16,8 +16,8 @@ const DynamicAdaptiveWizard = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="rounded-xl border border-slate-200 bg-white p-8 flex items-center justify-center gap-2 text-xs text-slate-600">
-        <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
+      <div className="ag-card p-8 flex items-center justify-center gap-2 text-xs text-slate-600">
+        <Loader2 className="h-4 w-4 animate-spin text-blue-800" />
         Loading validated adaptive wizard...
       </div>
     ),
@@ -37,14 +37,14 @@ export function AdaptiveApplicationShell() {
   return (
     <div className="space-y-4">
       {adaptiveStatus === "generating" && (
-        <div className="rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-3 flex items-center gap-2.5 text-xs text-blue-800">
-          <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
+        <div className="rounded-xl border border-blue-200 bg-blue-50/80 px-4 py-3 flex items-center gap-2.5 text-xs text-blue-900">
+          <Loader2 className="h-4 w-4 animate-spin text-blue-800" />
           Analyzing interaction context and validating simplified wizard via Babel AST...
         </div>
       )}
 
       {generationError && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800">
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
           {generationError} Standard form remains active with all data preserved.
         </div>
       )}
@@ -61,7 +61,7 @@ export function AdaptiveApplicationShell() {
             >
               <Suspense
                 fallback={
-                  <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-xs text-slate-500">
+                  <div className="ag-card p-8 text-center text-xs text-slate-500">
                     Preparing adaptive interface...
                   </div>
                 }

@@ -62,17 +62,19 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6 max-w-4xl">
       {/* Telemetry & Adaptation Preferences */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-2xs space-y-5">
+      <div className="ag-card p-6 space-y-5">
         <div className="flex items-center gap-2">
-          <Sliders className="h-4 w-4 text-blue-600" />
-          <h2 className="text-sm font-semibold text-slate-900">
+          <div className="rounded-md bg-blue-50 p-1.5 text-blue-800 border border-blue-100">
+            <Sliders className="h-3.5 w-3.5" />
+          </div>
+          <h2 className="text-sm font-semibold text-[#0b1526]">
             Adaptive UI &amp; Telemetry Preferences
           </h2>
         </div>
 
         <div className="flex items-center justify-between border-t border-slate-100 pt-4">
           <div>
-            <div className="text-xs font-medium text-slate-900">
+            <div className="text-xs font-medium text-[#0b1526]">
               Enable Interaction Telemetry
             </div>
             <div className="text-xs text-slate-500">
@@ -83,13 +85,13 @@ export default function SettingsPage() {
             type="checkbox"
             checked={telemetryEnabled}
             onChange={(e) => setTelemetryEnabled(e.target.checked)}
-            className="h-4 w-4 rounded border-slate-300 text-blue-600"
+            className="h-4 w-4 rounded border-slate-300 text-blue-800 focus:ring-blue-800"
           />
         </div>
 
         <div className="flex items-center justify-between border-t border-slate-100 pt-4">
           <div>
-            <div className="text-xs font-medium text-slate-900">
+            <div className="text-xs font-medium text-[#0b1526]">
               Auto-Transform on High Friction (&ge; 70/100)
             </div>
             <div className="text-xs text-slate-500">
@@ -100,7 +102,7 @@ export default function SettingsPage() {
             type="checkbox"
             checked={autoAdaptEnabled}
             onChange={(e) => setAutoAdaptEnabled(e.target.checked)}
-            className="h-4 w-4 rounded border-slate-300 text-blue-600"
+            className="h-4 w-4 rounded border-slate-300 text-blue-800 focus:ring-blue-800"
           />
         </div>
 
@@ -108,14 +110,14 @@ export default function SettingsPage() {
           <button
             type="button"
             onClick={() => void resetAdaptiveUI()}
-            className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0b1526] transition-colors"
           >
             Reset Telemetry Session
           </button>
           <button
             type="button"
             onClick={resetApplication}
-            className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0b1526] transition-colors"
           >
             Clear Sample Form Data
           </button>
@@ -123,18 +125,20 @@ export default function SettingsPage() {
       </div>
 
       {/* Backend Provider & Security Registry Status */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-2xs space-y-4">
+      <div className="ag-card p-6 space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Shield className="h-4 w-4 text-emerald-600" />
-            <h2 className="text-sm font-semibold text-slate-900">
+            <div className="rounded-md bg-teal-50 p-1.5 text-teal-800 border border-teal-100">
+              <Shield className="h-3.5 w-3.5" />
+            </div>
+            <h2 className="text-sm font-semibold text-[#0b1526]">
               Backend AI Provider &amp; Security Registry
             </h2>
           </div>
           <button
             type="button"
             onClick={() => void refreshHealth()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0b1526] transition-colors"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Recheck
@@ -142,24 +146,24 @@ export default function SettingsPage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+          <div className="rounded-lg border border-slate-200 bg-slate-50/80 p-3">
             <div className="text-slate-500">WebSocket Status</div>
-            <div className="mt-1 font-semibold capitalize text-slate-900">
+            <div className="mt-1 font-semibold capitalize text-[#0b1526]">
               {wsStatus}
             </div>
           </div>
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+          <div className="rounded-lg border border-slate-200 bg-slate-50/80 p-3">
             <div className="text-slate-500">Configured LLM Provider</div>
-            <div className="mt-1 font-semibold text-slate-900">
+            <div className="mt-1 font-semibold text-[#0b1526]">
               {healthInfo?.llmProvider ?? (healthError ? "Offline" : "Checking...")}
             </div>
           </div>
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+          <div className="rounded-lg border border-slate-200 bg-slate-50/80 p-3">
             <div className="text-slate-500">Backend API</div>
-            <div className="mt-1 font-semibold text-slate-900 flex items-center gap-1">
+            <div className="mt-1 font-semibold text-[#0b1526] flex items-center gap-1">
               {healthInfo?.ok ? (
                 <>
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-teal-700" />
                   Connected
                 </>
               ) : (
@@ -179,7 +183,7 @@ export default function SettingsPage() {
             {APPROVED_COMPONENT_REGISTRY.map((comp) => (
               <span
                 key={comp}
-                className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 font-mono text-[11px] text-slate-700"
+                className="rounded-md border border-slate-200 bg-[#0b192c] px-2.5 py-1 font-mono text-[11px] text-slate-100"
               >
                 {comp}
               </span>
