@@ -88,21 +88,21 @@ The table below summarizes the planned capabilities of AuraGen alongside their c
 
 ### Feature Details
 
-#### Financial Dashboard *(Planned)*
-A clean, minimal financial dashboard providing at-a-glance metrics:
+#### Financial Dashboard *(Implemented)*
+A clean, minimal financial dashboard (`/dashboard`) providing at-a-glance metrics:
 - Total balance
 - Monthly income
 - Monthly expenses
 - Savings overview
-- Recent transactions
+- Recent transactions (with dedicated `/transactions` ledger view)
 
-#### Financial Application Form *(Planned)*
-A structured multi-section application form organized into:
+#### Financial Application Form *(Implemented)*
+A structured 5-section application form (`/application`) organized into:
 - Personal information
 - Employment details
 - Income details
 - Expense details
-- Financial summary
+- Financial summary (with Zod schema validation)
 
 #### Cognitive Friction Detection *(Planned)*
 A lightweight React telemetry engine that tracks observable interaction cues:
