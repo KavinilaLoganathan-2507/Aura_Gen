@@ -34,7 +34,7 @@ Traditional applications rely on static interfaces. When users struggle with mul
 
 AuraGen addresses this limitation by detecting potential cognitive friction through client-side interaction telemetry and using Generative AI to synthesize simpler, context-aware user interfaces on demand. When a user encounters difficulty while completing a complex financial application form, AuraGen analyzes observable interaction signals, computes a **Cognitive Load Score**, and triggers an AI-powered UI adaptation pipeline—transforming the complex form into a guided, conversational, step-by-step wizard without requiring a full-page refresh.
 
-> **Repository Status Note:** On the `Infra` branch, AuraGen is implemented as a full-stack TypeScript monorepo (`apps/web`, `apps/server`, `packages/shared`) with working financial dashboard/application flows, WebSocket interaction telemetry, Babel AST validation, a configurable LangChain agent (`mock`, `openai`, `ollama`, `huggingface`), and automated Vitest test suites.
+> **Repository Status Note:** AuraGen is implemented on `main` as a full-stack TypeScript monorepo (`apps/web`, `apps/server`, `packages/shared`) with an institutional FinTech UI, working financial dashboard and application flows, WebSocket interaction telemetry, Babel AST validation, a configurable LangChain agent (`mock`, `openai`, `ollama`, `huggingface`), and automated Vitest test suites.
 
 ---
 
