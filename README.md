@@ -122,11 +122,11 @@ A server-side verification gate (`astValidator.ts`) that parses generated UI def
 #### Dynamic UI Rendering *(Implemented)*
 A React-based dynamic renderer (`AdaptiveWizardRenderer`) that resolves validated UI definitions against the **Approved UI Component Registry** (`@auragen/shared`) and transitions smoothly via Framer Motion without a full-page reload.
 
-#### Conversational Wizard *(Planned)*
-A focused, question-by-question adaptive mode that guides users through remaining fields while retaining previously entered form state.
+#### Conversational Wizard *(Implemented)*
+A focused, question-by-question adaptive mode (`/adaptive` and embedded inside `/application`) that guides users through remaining fields while retaining previously entered form state.
 
-#### Real-Time Communication *(Planned)*
-Bidirectional WebSocket messaging between the Next.js frontend and Node.js backend for low-latency telemetry ingestion and adaptive UI delivery.
+#### Real-Time Communication *(Implemented)*
+Bidirectional WebSocket messaging (`ws` server + `useAdaptiveSocket` client hook) between the Next.js frontend and Node.js backend for low-latency telemetry ingestion and adaptive UI delivery.
 
 ---
 
