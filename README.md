@@ -132,16 +132,17 @@ Bidirectional WebSocket messaging (`ws` server + `useAdaptiveSocket` client hook
 
 ## 5. Technology Stack
 
-> **Note:** Versions listed for the frontend reflect the inspected `apps/web/package.json` on the `master` branch. Planned packages do not yet have locked versions and should be updated as each module is implemented. The configured LLM provider and model versions should likewise be updated to match the active deployment environment.
+> **Note:** Versions listed below reflect the workspace `package.json` manifests on `main` (`apps/web`, `apps/server`, `packages/shared`).
 
 ### Frontend
 | Technology | Version / Spec | Status | Purpose |
 | --- | --- | --- | --- |
-| **Next.js** | `16.4.5` | Installed (`master`) | React framework and application routing |
-| **React / React DOM** | `19.3.0` | Installed (`master`) | Component UI library |
-| **TypeScript** | `^5` | Installed (`master`) | Static type safety |
-| **Tailwind CSS** | `^4` (`@tailwindcss/turbopack` `^4`) | Installed (`master`) | Utility-first styling |
-| **Framer Motion** | TBD | Planned | Smooth adaptive UI and wizard transitions |
+| **Next.js** | `16.4.5` | Installed (`apps/web`) | React framework and application routing |
+| **React / React DOM** | `19.3.0` | Installed (`apps/web`) | Component UI library |
+| **TypeScript** | `^5` | Installed (`apps/web`) | Static type safety |
+| **Tailwind CSS** | `^4` (`@tailwindcss/turbopack` `^4`) | Installed (`apps/web`) | Utility-first styling & institutional FinTech theme |
+| **Framer Motion** | `^12.5.0` | Installed (`apps/web`) | Smooth adaptive UI and wizard transitions |
+| **Lucide React & Zod** | `^0.483.0` / `^3.24.2` | Installed (`apps/web`) | UI iconography and client-side schema validation |
 
 ### Backend
 | Technology | Version / Spec | Status | Purpose |
