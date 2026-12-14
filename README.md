@@ -483,7 +483,7 @@ As modules are built, testing will cover the following layers:
 | Role | Name |
 | --- | --- |
 | **Project Lead** | Kavinila Loganathan |
-| **Team Member** | [Member 2 Name] |
+| Team Member | [Swayam Srivastava] |
 | **Team Member** | [Member 3 Name] |
 | **Team Member** | [Member 4 Name] |
 
