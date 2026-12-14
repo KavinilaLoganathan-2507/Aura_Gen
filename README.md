@@ -116,11 +116,11 @@ A lightweight React telemetry hook (`useTelemetry`) and backend `CognitiveFricti
 #### AI-Powered UI Generation *(Implemented)*
 A backend LangChain-based agent (`AdaptiveUIAgent`) that evaluates the user's current form section, partial inputs, and friction triggers to generate a simplified UI definition (with TTL caching and deterministic fallback).
 
-#### AST-Based Security Validation *(Planned)*
-A server-side verification gate that parses generated UI code/definitions into an Abstract Syntax Tree (AST), enforces strict structural and allowlist rules, and blocks unsafe constructs before delivery.
+#### AST-Based Security Validation *(Implemented)*
+A server-side verification gate (`astValidator.ts`) that parses generated UI definitions into a Babel Abstract Syntax Tree (AST), enforces strict structural and allowlist rules, and blocks unsafe constructs before delivery.
 
-#### Dynamic UI Rendering *(Planned)*
-A React-based dynamic renderer that resolves validated UI definitions against an **Approved UI Component Registry** and transitions smoothly without a full-page reload.
+#### Dynamic UI Rendering *(Implemented)*
+A React-based dynamic renderer (`AdaptiveWizardRenderer`) that resolves validated UI definitions against the **Approved UI Component Registry** (`@auragen/shared`) and transitions smoothly via Framer Motion without a full-page reload.
 
 #### Conversational Wizard *(Planned)*
 A focused, question-by-question adaptive mode that guides users through remaining fields while retaining previously entered form state.
