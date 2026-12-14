@@ -104,17 +104,17 @@ A structured 5-section application form (`/application`) organized into:
 - Expense details
 - Financial summary (with Zod schema validation)
 
-#### Cognitive Friction Detection *(Planned)*
-A lightweight React telemetry engine that tracks observable interaction cues:
+#### Cognitive Friction Detection *(Implemented)*
+A lightweight React telemetry hook (`useTelemetry`) and backend `CognitiveFrictionEngine` tracking observable interaction cues:
 - Mouse velocity
 - Hesitation duration
 - Repeated clicks
 - Rage-click patterns
 - Form validation errors
-- Time spent on individual form fields
+- Time spent on individual form fields and section switches
 
-#### AI-Powered UI Generation *(Planned)*
-A backend AI agent that evaluates the user's current form section, partial inputs, and friction triggers to generate a simplified UI definition.
+#### AI-Powered UI Generation *(Implemented)*
+A backend LangChain-based agent (`AdaptiveUIAgent`) that evaluates the user's current form section, partial inputs, and friction triggers to generate a simplified UI definition (with TTL caching and deterministic fallback).
 
 #### AST-Based Security Validation *(Planned)*
 A server-side verification gate that parses generated UI code/definitions into an Abstract Syntax Tree (AST), enforces strict structural and allowlist rules, and blocks unsafe constructs before delivery.
