@@ -176,7 +176,7 @@ Bidirectional WebSocket messaging (`ws` server + `useAdaptiveSocket` client hook
 
 ---
 
-## 6. System Architecture
+## 6. System Architecture 
 
 ### Architectural Data Flow
 
